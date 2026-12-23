@@ -271,7 +271,7 @@ header .wrap{flex-wrap:wrap;align-items:center} .brand{white-space:nowrap}
   function setTheme(t){ document.documentElement.setAttribute("data-theme",t);
     Array.prototype.forEach.call(document.querySelectorAll("#themes button"),function(b){ b.className=b.getAttribute("data-t")===t?"on":""; });
     try{ localStorage.setItem("fas2b-theme",t); }catch(e){} }
-  var saved="usiku"; try{ saved=localStorage.getItem("fas2b-theme")||"usiku"; }catch(e){}
+  var saved="terminal"; try{ saved=localStorage.getItem("fas2b-theme")||"terminal"; }catch(e){}
   setTheme(saved);
   Array.prototype.forEach.call(document.querySelectorAll("#themes button"),function(b){ b.addEventListener("click",function(){ setTheme(b.getAttribute("data-t")); }); });
   load(); setInterval(load,60000);
