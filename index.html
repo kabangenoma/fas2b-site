@@ -224,7 +224,9 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px}
       u.className=mins>30?"stale":"";
       if(mins>30) u.textContent+=" · bot inalala nje ya saa za B1";
       doors(d); bora(d); league(d); record(d); latest(d);
-    }).catch(function(){ document.getElementById("updated").textContent="B1 bado haijatuma data. Itaanza saa 09:00 EAT siku ya kazi."; clear(document.getElementById("doors")); document.getElementById("doors").appendChild(el("div","panel empty","Bado hakuna data ya B1.")); });
+    }).catch(function(){ document.getElementById("updated").textContent="B1 bado haijatuma data. Itaanza saa 09:00 EAT siku ya kazi."; clear(document.getElementById("doors")); document.getElementById("doors").appendChild(el("div","panel empty","Bado hakuna data ya B1."));
+      [["bora",6],["latest",6]].forEach(function(a){ var tb=document.getElementById(a[0]); clear(tb); var td=el("td","empty","Itaonekana B1 bot ikiamka (09:00 EAT)."); td.colSpan=a[1]; tb.appendChild(el("tr")).appendChild(td); });
+      record({record:{}}); });
     fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json(); }).then(news).catch(function(){});
   }
   load(); setInterval(load,60000);
