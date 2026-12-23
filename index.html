@@ -103,6 +103,7 @@ html[data-theme="angavu"] .badge{border-radius:20px;padding:4px 12px}
 html[data-theme="angavu"] .chip{border-radius:20px}
 html[data-theme="angavu"] .lg{border-radius:12px}
 .themes{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.install{font:700 12px var(--f-mono);padding:7px 12px;border-radius:5px;border:0;background:var(--door);color:#000;cursor:pointer;width:100%;margin-top:4px}
 header .wrap{flex-wrap:wrap;align-items:center} .brand{white-space:nowrap}
 @media (max-width:560px){.themes{margin-left:0;width:100%}.themes button{flex:1}}
 .themes button{font:600 11px var(--f-mono);letter-spacing:.5px;padding:5px 9px;border-radius:5px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
@@ -110,7 +111,7 @@ header .wrap{flex-wrap:wrap;align-items:center} .brand{white-space:nowrap}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="brand">FAS2B <small>B1</small></span><div class="themes" id="themes" role="group" aria-label="Template"><button type="button" data-t="asili">ASILI</button><button type="button" data-t="usiku">USIKU</button><button type="button" data-t="terminal">TERMINAL</button><button type="button" data-t="angavu">ANGAVU</button></div></div></header>
+<header><div class="wrap"><span class="brand">FAS2B <small>B1</small></span><div class="themes" id="themes" role="group" aria-label="Template"><button type="button" data-t="asili">ASILI</button><button type="button" data-t="usiku">USIKU</button><button type="button" data-t="terminal">TERMINAL</button><button type="button" data-t="angavu">ANGAVU</button></div><button type="button" id="install" class="install" hidden>⬇ WEKA APP</button></div></header>
 <div class="strip"><div class="wrap">
   <span id="updated">Inapakia ...</span>
   <span>B1 = break ya kwanza ya swing ya engine (M10) · BORA top 5 · ligi ya saa 2 · pairs 28</span>
@@ -274,6 +275,12 @@ header .wrap{flex-wrap:wrap;align-items:center} .brand{white-space:nowrap}
   var saved="terminal"; try{ saved=localStorage.getItem("fas2b-theme")||"terminal"; }catch(e){}
   setTheme(saved);
   Array.prototype.forEach.call(document.querySelectorAll("#themes button"),function(b){ b.addEventListener("click",function(){ setTheme(b.getAttribute("data-t")); }); });
+
+  // ── kitufe cha kuweka app (Chrome/Android) ──
+  var deferred=null, ib=document.getElementById("install");
+  window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e; ib.hidden=false; });
+  ib.addEventListener("click",function(){ if(!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; ib.hidden=true; }); });
+  window.addEventListener("appinstalled",function(){ ib.hidden=true; });
   load(); setInterval(load,60000);
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
