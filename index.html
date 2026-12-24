@@ -119,7 +119,7 @@ header .wrap{flex-wrap:wrap;align-items:center} .brand{white-space:nowrap}
 
 <main class="wrap">
   <h1>Milango ya B1 leo</h1>
-  <p class="lede">Mlango ⚡ unafunguka pale B1 inapotokea kwenye pair iliyo top 5 ya BORA yenye nafasi (nusu ya ADR au zaidi), na pair iko KIJANI (volume x1.2) au ligi inakubali (2W na 2L ndani ya saa 2). Saa 09:00 hadi 17:59 (EAT), Jumatatu hadi Ijumaa.</p>
+  <p class="lede">Mlango ⚡ unafunguka pale B1 inapotokea kwenye pair iliyo top 5 ya BORA yenye nafasi (nusu ya ADR au zaidi), na pair iko KIJANI (volume x1.2) au ligi inakubali (2W na 2L ndani ya saa 2). Saa 13:00 hadi 19:59 (EAT), Jumatatu hadi Ijumaa.</p>
 
   <section>
     <div class="doors" id="doors"><div class="panel empty">Inapakia ...</div></div>
@@ -185,7 +185,7 @@ header .wrap{flex-wrap:wrap;align-items:center} .brand{white-space:nowrap}
   function doors(d){
     var box=document.getElementById("doors"); clear(box);
     var list=(d.doors||[]).slice(0,9);
-    if(!list.length){ box.appendChild(el("div","panel empty","Hakuna mlango kwa siku 3 zilizopita. Milango hufunguka 09:00-17:59 (EAT), Jumatatu-Ijumaa.")); return; }
+    if(!list.length){ box.appendChild(el("div","panel empty","Hakuna mlango kwa siku 3 zilizopita. Milango hufunguka 13:00-19:59 (EAT), Jumatatu-Ijumaa.")); return; }
     list.forEach(function(x){
       var live = x.status==="pending"||x.status==="open"||x.status==="sending";
       var c=el("div","panel door"+(live?"":" old"));
